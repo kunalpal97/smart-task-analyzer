@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Task Analyzer</title>
+
+  <!-- Apple-like font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 class="title">Smart Task Analyzer 🧠</h1>
+  <p class="subtitle">Prioritize intelligently — work smarter, not harder ✨</p>
+
+  <!-- Task Form -->
+  <section class="card form-card">
+    <h2>Add New Task</h2>
+
+    <input type="text" id="title" placeholder="Task Title">
+
+    <input type="date" id="due_date">
+
+    <input type="number" id="estimated_hours" placeholder="Estimated Hours">
+
+    <input type="number" id="importance" placeholder="Importance (1-10)">
+
+    <button id="addTaskBtn" class="btn">Add Task</button>
+  </section>
+
+  <!-- TASK LIST -->
+  <section class="card table-card">
+    <h2>Your Tasks</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Due</th>
+          <th>Hours</th>
+          <th>Importance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tasksBody"></tbody>
+    </table>
+  </section>
+
+  <!-- ANALYZE BUTTON -->
+  <button class="btn analyze-btn" id="analyzeBtn">Analyze Priority</button>
+
+  <!-- SUGGESTIONS SECTION -->
+  <section class="card">
+    <h2>Top 3 Suggestions</h2>
+    <div id="suggestionCards"></div>
+  </section>
+
+  <!-- CHART -->
+  <section class="card">
+    <h2>Score Visualization</h2>
+    <canvas id="scoreChart"></canvas>
+  </section>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
